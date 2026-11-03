@@ -57,6 +57,28 @@ const hotelRecommendations: Recommendation[] = [
 			},
 		]
 	},
+	{
+		name: 'Casa Santiago',
+		description: 'Hotel boutique, cerca de la Iglesia, en el centro.',
+		backgroundUrl: '/assets/hotels/casa-santiago.webp',
+		googleMapsUrl: 'https://maps.app.goo.gl/cpk2ofZaK4VZeGFB9',
+		appleMapsUrl: 'https://maps.apple.com/place?place-id=I5F7E86B2BB11ED80&_provider=9902',
+		bulletPoints: [
+			{
+				icon: 'percent_discount',
+				description: 'Codigo de descuento: CB260227JM'
+			},
+			{
+				icon: 'chat',
+				description: 'WhatsApp: 4427550535',
+				url: 'https://wa.me/524427550535?text=¡Hola! Me gustaría reservar con el codigo de descuento CB260227JM'
+			},
+			{
+				icon: 'info',
+				description: 'Mandar codigo de descuento al Whatsapp'
+			},
+		]
+	},
 ];
 
 document.querySelector<RecommendationSection>('#hotels')?.setConfig({
