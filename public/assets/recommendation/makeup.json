@@ -1,0 +1,23 @@
+[
+    {
+        "name": "Tolentino Glam Room & Spa",
+        "description": "Alternativas para coordinar peinado y maquillaje en un mismo servicio.",
+        "backgroundUrl": "/assets/makeup/tolentino.jpg",
+        "googleMapsUrl": "https://maps.app.goo.gl/CMCQgUhRkovH8NoW9",
+        "appleMapsUrl": "https://maps.apple/p/BcctahI6UUCeg2"
+    },
+    {
+        "name": "Alejandro Tavera Makeup",
+        "description": "Servicios de maquillaje profesional para el día de la boda.",
+        "backgroundUrl": "/assets/makeup/alejandro-tavera.jpg",
+        "googleMapsUrl": "https://maps.app.goo.gl/E59PFLpZB4vHrsjf7",
+        "appleMapsUrl": "https://maps.apple/p/~s-HW1PT8qv7IG"
+    },
+    {
+        "name": "Miriam Salón",
+        "description": "Opciones de maquillaje para invitadas y eventos especiales.",
+        "backgroundUrl": "/assets/makeup/miriam.jpg",
+        "googleMapsUrl": "https://maps.app.goo.gl/BqdmFEzpxahvtxBE9",
+        "appleMapsUrl": "https://maps.apple/p/KtTyF0_dgb2w1r"
+    }
+]

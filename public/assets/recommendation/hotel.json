@@ -1,0 +1,66 @@
+[
+	{
+		"name": "Flamingo Inn",
+		"description": "Hotel con edificios tipo campestre. Céntrico, cómodo y de fácil acceso a los lugares de la boda.",
+		"backgroundUrl": "/assets/hotels/flamingo-inn.jpg",
+		"googleMapsUrl": "https://maps.app.goo.gl/6MAaGhGkxyjNfAqF8",
+		"appleMapsUrl": "https://maps.apple/p/F9HChcPP0xf4Dp",
+		"bulletPoints": [
+			{
+				"icon": "percent_discount",
+				"description": "Codigo de descuento: Boda Fer&Javi"
+			},
+			{
+				"icon": "parking_sign",
+				"description": "Estacionamiento privado"
+			},
+			{
+				"icon": "no_meals",
+				"description": "No incluye desayuno"
+			}
+		]
+	},
+	{
+		"name": "Real de Minas",
+		"description": "Hotel tradicional. Céntrico, cómodo y de fácil acceso a los lugares de la boda.",
+		"backgroundUrl": "/assets/hotels/real-de-minas.jpg",
+		"googleMapsUrl": "https://maps.app.goo.gl/ABeQxaRFEQwgJL9x5",
+		"appleMapsUrl": "https://maps.apple/p/~owo3.NWDrAz3r",
+		"bulletPoints": [
+			{
+				"icon": "percent_discount",
+				"description": "Codigo de descuento: Boda Fer&Javi"
+			},
+			{
+				"icon": "parking_sign",
+				"description": "Estacionamiento privado"
+			},
+			{
+				"icon": "restaurant",
+				"description": "Incluye desayuno"
+			}
+		]
+	},
+	{
+		"name": "Casa Santiago",
+		"description": "Hotel boutique, cerca de la Iglesia, en el centro.",
+		"backgroundUrl": "/assets/hotels/casa-santiago.webp",
+		"googleMapsUrl": "https://maps.app.goo.gl/cpk2ofZaK4VZeGFB9",
+		"appleMapsUrl": "https://maps.apple.com/place?place-id=I5F7E86B2BB11ED80&_provider=9902",
+		"bulletPoints": [
+			{
+				"icon": "percent_discount",
+				"description": "Codigo de descuento: CB260227JM"
+			},
+			{
+				"icon": "chat",
+				"description": "WhatsApp: 4427550535",
+				"url": "https://wa.me/524427550535?text=¡Hola! Me gustaría reservar con el codigo de descuento CB260227JM"
+			},
+			{
+				"icon": "info",
+				"description": "Mandar codigo de descuento al Whatsapp"
+			}
+		]
+	}
+]
