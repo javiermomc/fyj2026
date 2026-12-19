@@ -1,4 +1,4 @@
-import { getTicketFromUrl, type Ticket } from '../../common/GuestList';
+import { getTicketFromUrl } from '../../common/GuestList';
 import template from './ItinerarySection.html?raw';
 
 type ItineraryItem = {
