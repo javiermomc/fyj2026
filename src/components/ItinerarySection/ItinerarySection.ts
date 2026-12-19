@@ -1,6 +1,8 @@
+import { getTicketFromUrl, type Ticket } from '../../common/GuestList';
 import template from './ItinerarySection.html?raw';
 
 type ItineraryItem = {
+  key: string;
   time: string;
   title: string;
   description: string;
@@ -9,13 +11,20 @@ type ItineraryItem = {
 const itineraryUrl = '/assets/itinerary/itinerary.json';
 
 class ItinerarySection extends HTMLElement {
+
   connectedCallback() {
     void this.loadItinerary();
   }
 
   private async loadItinerary() {
     const response = await fetch(itineraryUrl);
-    const itineraryItems: ItineraryItem[] = await response.json();
+    const json = await response.json() as ItineraryItem[];
+    let itineraryItems: ItineraryItem[];
+    const ticket = await getTicketFromUrl();
+    if(ticket!== undefined && !ticket.civil)
+      itineraryItems = json.filter(item => item.key !== 'civil');
+    else
+      itineraryItems = json;
     const items = itineraryItems.map((item) => `
       <div class="flex flex-col md:flex-row md:items-center rounded-3xl border border-neutral-200 bg-white p-5 md:p-6 shadow-sm">
         <div class="flex items-center justify-center text-center md:w-40 text-rose-900 text-md tracking-[0.25em]">${item.time}</div>

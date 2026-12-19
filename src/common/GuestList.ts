@@ -3,7 +3,9 @@ export type Ticket = {
   surnames: string;
   label: string;
   guests: string;
-  confirmation: string;
+  isConfirmed: boolean;
+  confirmation: number;
+  civil: boolean;
   origin: string;
 };
 
@@ -31,6 +33,7 @@ function parseCsv(csv: string): Ticket[] {
   const labelIndex = indexOf('Etiqueta');
   const guestsIndex = indexOf('Invitados');
   const confirmationIndex = indexOf('Confirmación');
+  const civilIndex = indexOf('Civil');
   const originIndex = indexOf('Origen');
 
   return values
@@ -40,28 +43,35 @@ function parseCsv(csv: string): Ticket[] {
       surnames: row[surnamesIndex] ?? '',
       label: row[labelIndex] ?? '',
       guests: row[guestsIndex] ?? '',
-      confirmation: row[confirmationIndex] ?? '',
+      isConfirmed: row[confirmationIndex] != '',
+      confirmation: Number(row[confirmationIndex] ?? '0'),
+      civil: (row[civilIndex] ?? 'FALSE') == 'TRUE',
       origin: row[originIndex] ?? '',
     }));
 }
 
 let ticketsPromise: Promise<Ticket[]> | undefined;
+ticketsPromise ??= fetch(csvUrl).then(async (response) => {
+  if (!response.ok) throw new Error(`Unable to load ${csvUrl}`);
+  return parseCsv(await response.text());
+});
 
-export function getTickets() {
-  ticketsPromise ??= fetch(csvUrl).then(async (response) => {
-    if (!response.ok) throw new Error(`Unable to load ${csvUrl}`);
-    return parseCsv(await response.text());
-  });
-
-  return ticketsPromise;
+let tickets: undefined | Ticket[] = undefined;
+ticketsPromise.then(items => tickets = items).catch(err => { console.error(err); tickets = [] });
+export async function getTickets(): Promise<Ticket[]> {
+  if (!tickets)
+    await ticketsPromise;
+  return tickets!;
 }
 
-export function getTicketFromUrl() {
+export async function getTicketFromUrl() {
   const parameters = new URLSearchParams(window.location.search);
 
-  return getTickets().then((tickets) => tickets.find((item) =>
-    Array.from(parameters.keys()).some((parameter) => normalize(parameter) === normalize(item.label))
-  ));
+  const tickets = await getTickets();
+  return tickets.find(
+    (item) =>
+      Array.from(parameters.keys()).some((parameter) => normalize(parameter) === normalize(item.label))
+  );
 }
 
 export function getHostFromTicket(ticket: Ticket): 'Fer' | 'Javi' {
