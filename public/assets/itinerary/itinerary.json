@@ -3,19 +3,19 @@
     "key": "church",
     "time": "13:30",
     "title": "Misa",
-    "description": "Acompáñanos en la celebración de nuestra unión durante una ceremonia llena de amor y bendiciones."
+    "description": "Acompáñanos en la Iglesia la celebración de nuestra unión durante una ceremonia llena de amor y bendiciones."
   },
   {
     "key": "civil",
     "time": "13:30",
     "title": "Boda Civil",
-    "description": "Acompañanos en la celebración de nuestra union en la boda civil."
+    "description": "Acompañanos en el salón la celebración de nuestra union en la boda civil."
   },
   {
     "key": "coctail",
     "time": "16:30",
     "title": "Coctel",
-    "description": "Disfruta de un momento de convivencia y brindis previo a la cena."
+    "description": "Disfruta en el salón de un momento de convivencia y brindis previo a la cena."
   },
   {
     "key": "dinner",
