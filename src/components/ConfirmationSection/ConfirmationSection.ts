@@ -23,11 +23,12 @@ class ConfirmationSection extends HTMLElement {
     const statusElement = this.querySelector<HTMLElement>('[data-confirmation-status]');
     const validationElement = this.querySelector<HTMLElement>('[data-confirmation-guests-error]');
     const existingConfirmationElement = this.querySelector<HTMLElement>('[data-existing-confirmation]');
+    const confirmationNumberElement = this.querySelector<HTMLElement>('[data-confirmation-number]');
     const successElement = this.querySelector<HTMLElement>('[data-confirmation-success]');
     const successMessageElement = this.querySelector<HTMLElement>('[data-confirmation-success-message]');
     const editElement = this.querySelector<HTMLButtonElement>('[data-edit-confirmation]');
 
-    if (!contentElement || !errorElement || !nameElement || !guestsElement || !formElement || !cancelElement || !statusElement || !validationElement || !existingConfirmationElement || !successElement || !successMessageElement || !editElement) {
+    if (!contentElement || !errorElement || !nameElement || !guestsElement || !formElement || !cancelElement || !statusElement || !validationElement || !existingConfirmationElement || !confirmationNumberElement || !successElement || !successMessageElement || !editElement) {
       return;
     }
 
@@ -39,15 +40,12 @@ class ConfirmationSection extends HTMLElement {
       }
 
       const maximumGuests = Math.max(0, Number.parseInt(ticket.guests, 10) || 0);
-      const existingConfirmation = Number(ticket.confirmation);
-      const hasExistingConfirmation = ticket.confirmation.trim() !== ''
-        && Number.isInteger(existingConfirmation)
-        && existingConfirmation >= 0
-        && existingConfirmation <= maximumGuests;
+      const existingConfirmation = ticket.confirmation;
+      confirmationNumberElement.textContent = `${ticket.confirmation} persona${ticket.confirmation !== 1 ? 's' : ''}`;
       nameElement.textContent = `${ticket.name.trim()} ${ticket.surnames.trim()}`;
       guestsElement.max = String(maximumGuests);
-      guestsElement.value = hasExistingConfirmation ? String(existingConfirmation) : String(maximumGuests);
-      existingConfirmationElement.hidden = !hasExistingConfirmation;
+      guestsElement.value = ticket.isConfirmed ? String(existingConfirmation) : String(maximumGuests);
+      existingConfirmationElement.hidden = !ticket.isConfirmed;
       contentElement.hidden = false;
 
       const actionElements = formElement.querySelectorAll<HTMLButtonElement>('button');
